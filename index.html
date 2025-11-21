@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LLM Q&A — Project 2</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>LLM Q&A — Project 2</h1>
+    <form method="post" action="/">
+      <label for="question">Ask a question:</label>
+      <textarea id="question" name="question" rows="4" placeholder="Type your question here...">{{ question }}</textarea>
+      <button type="submit">Ask LLM</button>
+    </form>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if question %}
+      <div class="result">
+        <h2>Original question</h2>
+        <p>{{ question }}</p>
+
+        <h2>Processed question</h2>
+        <p>{{ processed }}</p>
+
+        <h2>Tokens (sample)</h2>
+        <p>{{ tokens|join(", ") }}</p>
+
+        <h2>LLM Answer</h2>
+        <div class="answer">
+          <pre>{{ answer }}</pre>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
